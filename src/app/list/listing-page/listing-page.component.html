@@ -8,12 +8,20 @@
         [placeholder]="dropdownPlaceholder"
       ></app-dropdown>
     </div>
-    <div class="cards-grid">
-      @for (country of dataOperations.filteredData | async; track $index) {
-        <div class="card-container">
-          <app-country-card [country]="country" />
-        </div>
-      }
-    </div>
+    @if (!dataOperations.dataError.getValue()) {
+      <div class="cards-grid">
+        @for (country of dataOperations.filteredData | async; track $index) {
+          <div class="card-container">
+            <app-country-card [country]="country" />
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="error-message">
+        <h1>
+          {{ dataOperations.dataError.getValue() }}
+        </h1>
+      </div>
+    }
   </div>
 </div>

@@ -13,6 +13,9 @@ import {
 export class CountriesService {
   filteredData: BehaviorSubject<any[]> = new BehaviorSubject<any>([]);
   filterOptionsData: BehaviorSubject<any[]> = new BehaviorSubject<any>([]);
+  dataError: BehaviorSubject<string | undefined | null> = new BehaviorSubject<
+    string | undefined | null
+  >(null);
   rawData: Country[] = [];
 
   private filteringOptions = {
@@ -29,7 +32,7 @@ export class CountriesService {
     }[] = [];
 
     this.apollo
-      .watchQuery({ query: CONTINENT_OPTIONS_QUERY })
+      .watchQuery({ query: CONTINENT_OPTIONS_QUERY, errorPolicy: 'all' })
       .valueChanges.subscribe({
         next: (response: any) => {
           response.data.continents.forEach((continent: any) => {
@@ -49,11 +52,17 @@ export class CountriesService {
     this.apollo
       .query({
         query: GET_COUNTRIES_QUERY,
+        errorPolicy: 'all',
       })
       .subscribe({
         next: (response: any) => {
+          if (response.error) {
+            this.dataError.next(`Failed to fetch Data`);
+            return;
+          }
           this.filteredData.next(response.data.countries);
           this.rawData = response.data.countries;
+          this.dataError.next(null);
         },
       });
   }

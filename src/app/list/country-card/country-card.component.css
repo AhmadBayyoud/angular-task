@@ -9,6 +9,7 @@
   cursor: pointer;
   background-color: var(--card-bg-color);
   color: var(--text-color);
+  text-align: start;
 }
 
 h3,
