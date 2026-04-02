@@ -1,0 +1,19 @@
+<div class="main-container">
+  <div class="content">
+    <div class="page-header">
+      <app-search-bar (search)="onSearch($event)"></app-search-bar>
+      <app-dropdown
+        [options]="dataOperations.filterOptionsData.getValue()"
+        (optionSelect)="onFilter($event)"
+        [placeholder]="dropdownPlaceholder"
+      ></app-dropdown>
+    </div>
+    <div class="cards-grid">
+      @for (country of dataOperations.filteredData | async; track $index) {
+        <div class="card-container">
+          <app-country-card [country]="country" />
+        </div>
+      }
+    </div>
+  </div>
+</div>

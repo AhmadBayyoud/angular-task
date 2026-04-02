@@ -1,0 +1,6 @@
+<select class="dropdown" (input)="handleSelect($event)">
+  <option value="" disabled selected hidden>{{ placeholder }}</option>
+  @for (option of options; track $index) {
+    <option [value]="option.value">{{ option.label }}</option>
+  }
+</select>

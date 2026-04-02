@@ -1,0 +1,42 @@
+.main-container {
+  height: 100%;
+  width: 100%;
+  padding: 50px 0;
+  background-color: var(--bg-color);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  gap: 50px;
+  margin: 0 auto;
+}
+
+.page-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, max(300px));
+  row-gap: 60px;
+  column-gap: 30px;
+  width: fit-content;
+}
+
+.card-container {
+  width: fit-content;
+}
+
+@media screen and (max-width: 1439px) {
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, max(300px));
+    row-gap: 60px;
+    column-gap: 30px;
+  }
+}

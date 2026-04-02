@@ -1,0 +1,20 @@
+<div class="country-card" (click)="handleCardClick(country.code)">
+  <span class="emoji"> {{ country.emoji }} </span>
+  <div class="card-content">
+    <h3>{{ country.name }}</h3>
+    <div class="details">
+      <span>
+        <p class="details-title">Continent:</p>
+        <p class="details-value">{{ country.continent.name }}</p>
+      </span>
+      <span>
+        <p class="details-title">Currency:</p>
+        <p class="details-value">{{ country.currency }}</p>
+      </span>
+      <span>
+        <p class="details-title">Phone:</p>
+        <p class="details-value">{{ "+" + country.phone }}</p>
+      </span>
+    </div>
+  </div>
+</div>

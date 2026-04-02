@@ -1,0 +1,15 @@
+@let theme = themeService.currTheme$ | async;
+
+<div class="search-bar">
+  <img
+    class="search-icon"
+    [src]="`assets/${theme === 'light' ? 'dark' : 'light'}-search-icon.svg`"
+  />
+  <input
+    class="search-input"
+    type="text"
+    placeholder="Search for a text"
+    [(ngModel)]="searchValue"
+    (ngModelChange)="handleOnChange($event)"
+  />
+</div>

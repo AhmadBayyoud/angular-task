@@ -1,0 +1,28 @@
+.search-bar {
+  position: relative;
+  width: fit-content;
+}
+
+.search-icon {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.search-input {
+  border: unset;
+  border-radius: 4px;
+  height: 44px;
+  width: 450px;
+  padding-left: 32px;
+  box-shadow: 0px 0px 45px 10px rgba(0, 0, 0, 0.1);
+  background-color: var(--card-bg-color);
+  color: var(--text-color);
+}
+
+.search-input::placeholder {
+  color: var(--text-color);
+}

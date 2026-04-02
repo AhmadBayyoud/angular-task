@@ -1,0 +1,38 @@
+<div class="main-container">
+  <div class="image-container">
+    <img [src]="country?.flags?.png" />
+  </div>
+  <div class="content">
+    <h3 class="name">{{ country.name.official }}</h3>
+    <div class="country-details">
+      <div class="details-column">
+        <div class="detail-content">
+          <span>Native Name:</span> <span>{{ country.name.nativeName }} </span>
+        </div>
+        <div class="detail-content">
+          <span>Population:</span> <span> {{ country.population }} </span>
+        </div>
+        <div class="detail-content">
+          <span>Region:</span> <span> {{ country.region }} </span>
+        </div>
+        <div class="detail-content">
+          <span>Sub Region:</span> <span> {{ country.subregion }} </span>
+        </div>
+        <div class="detail-content">
+          <span> Capital:</span> <span> {{ country.capital[0] }} </span>
+        </div>
+      </div>
+      <div class="details-column">
+        <div class="detail-content">
+          <span>Top Level Domain:</span> <span> {{ country.tld[0] }} </span>
+        </div>
+        <div class="detail-content">
+          <span>Currencies:</span> <span> {{ country.currencies }} </span>
+        </div>
+        <div class="detail-content">
+          <span>Language:</span> <span> {{ country.languages }} </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
